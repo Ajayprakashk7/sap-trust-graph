@@ -1,0 +1,11 @@
+{
+  "accepted": [
+    {
+      "ruleId": "TG010",
+      "subject": "D01:/sap/bc/gui",
+      "reason": "DEV-only service, network-isolated, ticket SEC-123",
+      "acceptedBy": "security-lead",
+      "expires": "2027-03-31"
+    }
+  ]
+}

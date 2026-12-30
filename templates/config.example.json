@@ -1,0 +1,8 @@
+{
+  "dormantDays": 180,
+  "referenceDate": "2026-12-30",
+  "failOn": "caution",
+  "anonymise": true,
+  "salt": "change-me-per-engagement",
+  "excludeRules": []
+}
