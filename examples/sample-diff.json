@@ -1,0 +1,652 @@
+{
+  "verdictBefore": "CONTAINED",
+  "verdictAfter": "EXPOSED",
+  "newFindings": [
+    {
+      "ruleId": "TG001",
+      "severity": "critical",
+      "title": "PRD reachable from DEV/SBX via trust or stored logon",
+      "subject": "D01->P01",
+      "evidence": [
+        "D01 (DEV) reaches P01 (PRD) via trusted/stored-logon RFC"
+      ],
+      "evidenceChain": [
+        "system:D01 -> system:Q01 -> system:P01"
+      ],
+      "remediation": "Remove trusted/stored-logon RFC from DEV/SBX toward PRD. Use a dedicated communication user with SNC, or route via QAS with change control.",
+      "fingerprint": "8f68db5746ec12eb",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG001",
+      "severity": "critical",
+      "title": "PRD reachable from DEV/SBX via trust or stored logon",
+      "subject": "S01->P01",
+      "evidence": [
+        "S01 (SBX) reaches P01 (PRD) via trusted/stored-logon RFC"
+      ],
+      "evidenceChain": [
+        "system:S01 -> system:P01"
+      ],
+      "remediation": "Remove trusted/stored-logon RFC from DEV/SBX toward PRD. Use a dedicated communication user with SNC, or route via QAS with change control.",
+      "fingerprint": "3886b86dac1062db",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG002",
+      "severity": "critical",
+      "title": "Transitive trust chain into PRD",
+      "subject": "D01->P01",
+      "evidence": [
+        "transitive chain system:D01 -> system:Q01 -> system:P01 (1 intermediate hop(s))"
+      ],
+      "evidenceChain": [
+        "system:D01 -> system:Q01 -> system:P01"
+      ],
+      "remediation": "Break the chain: trust is transitive in effect. Remove at least one trusted/stored-logon hop so no non-PRD system reaches PRD.",
+      "fingerprint": "e13348edbac80ae4",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG005",
+      "severity": "critical",
+      "title": "Gateway reginfo allows any program (TP=*)",
+      "subject": "P01",
+      "evidence": [
+        "gateway P01 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway P01 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:P01"
+      ],
+      "remediation": "Restrict reginfo to named TP programs from named hosts: P TP=<program> HOST=<host> ACCESS=<host>; end with D TP=*.",
+      "fingerprint": "e00f0001fb621f13",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG006",
+      "severity": "critical",
+      "title": "Gateway reginfo allows any host/access (HOST=* or ACCESS=*)",
+      "subject": "P01",
+      "evidence": [
+        "gateway P01 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway P01 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:P01"
+      ],
+      "remediation": "Pin HOST and ACCESS to the specific application/gateway hosts that may register programs.",
+      "fingerprint": "b72edc33289cbfd9",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG007",
+      "severity": "critical",
+      "title": "Gateway secinfo allows any user (USER=*)",
+      "subject": "P01",
+      "evidence": [
+        "gateway P01 secinfo: P USER=* HOST=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway P01 secinfo: P USER=* HOST=*",
+        "system:P01"
+      ],
+      "remediation": "Restrict secinfo to named users: P USER=<user> HOST=<host>; end with D USER=*.",
+      "fingerprint": "9e1689d8081612c9",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG008",
+      "severity": "critical",
+      "title": "Gateway secinfo allows any host (HOST=*)",
+      "subject": "P01",
+      "evidence": [
+        "gateway P01 secinfo: P USER=* HOST=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway P01 secinfo: P USER=* HOST=*",
+        "system:P01"
+      ],
+      "remediation": "Pin secinfo HOST to the specific hosts allowed to start programs via the gateway.",
+      "fingerprint": "3bdc3e21abc80e77",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG009",
+      "severity": "critical",
+      "title": "Anonymous active ICF service on PRD",
+      "subject": "P01:/sap/bc/soap/rfc",
+      "evidence": [
+        "icf.csv P01 (PRD) /sap/bc/soap/rfc active=Y anonymous=Y auth_required=N"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "service:P01:/sap/bc/soap/rfc",
+        "system:P01"
+      ],
+      "remediation": "Deactivate the service or require authentication in SICF; anonymous PRD services must be explicitly justified and WAF-protected.",
+      "fingerprint": "9de13cbe6e41ee50",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG011",
+      "severity": "critical",
+      "title": "Stored dialog user in RFC destination to PRD",
+      "subject": "Q01_TO_P01",
+      "evidence": [
+        "rfcdes Q01_TO_P01: Q01 (QAS) -> P01 (PRD) trusted=Y stored_user=PRD_DIALOG user_type=DIALOG logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:Q01",
+        "Q01_TO_P01",
+        "user:PRD_DIALOG",
+        "system:P01"
+      ],
+      "remediation": "Replace the stored dialog user with a restricted communication/system user, or remove stored logon and use trusted/SNC logon.",
+      "fingerprint": "f43f799cad9d159c",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG011",
+      "severity": "critical",
+      "title": "Stored dialog user in RFC destination to PRD",
+      "subject": "SBX_TO_P01",
+      "evidence": [
+        "rfcdes SBX_TO_P01: S01 (SBX) -> P01 (PRD) trusted=N stored_user=SBX_USER user_type=DIALOG logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:S01",
+        "SBX_TO_P01",
+        "user:SBX_USER",
+        "system:P01"
+      ],
+      "remediation": "Replace the stored dialog user with a restricted communication/system user, or remove stored logon and use trusted/SNC logon.",
+      "fingerprint": "fd27b9146b4c94bd",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG012",
+      "severity": "critical",
+      "title": "Trusted RFC without logon security / SNC",
+      "subject": "Q01_TO_P01",
+      "evidence": [
+        "rfcdes Q01_TO_P01: Q01 (QAS) -> P01 (PRD) trusted=Y stored_user=PRD_DIALOG user_type=DIALOG logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:Q01",
+        "Q01_TO_P01",
+        "system:P01"
+      ],
+      "remediation": "Enable SNC (or equivalent logon security) on the RFC destination and the trust relationship; do not rely on network position.",
+      "fingerprint": "7f435e6eee80e320",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG013",
+      "severity": "critical",
+      "title": "Dormant user holds wildcard S_RFC",
+      "subject": "D01:DORMANT_USER",
+      "evidence": [
+        "usr02 D01/DORMANT_USER last_logon=2023-01-15 (>180d before 2026-12-30 or never)",
+        "holds wildcard S_RFC role(s): Z_ALL_RFC"
+      ],
+      "evidenceChain": [
+        "user:DORMANT_USER",
+        "role:Z_ALL_RFC",
+        "S_RFC wildcard"
+      ],
+      "remediation": "Lock/remove the dormant user or remove the wildcard role; review last-logon and validity for all privileged users.",
+      "fingerprint": "1e71f2cb40a5389e",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG003",
+      "severity": "high",
+      "title": "Wildcard S_RFC grant",
+      "subject": "Z_ALL_RFC",
+      "evidence": [
+        "agr1251 Z_ALL_RFC S_RFC RFC_NAME low=* high=",
+        "agr1251 Z_ALL_RFC S_RFC ACTVT low=* high="
+      ],
+      "evidenceChain": [
+        "role:Z_ALL_RFC",
+        "agr1251 Z_ALL_RFC S_RFC RFC_NAME low=* high=",
+        "agr1251 Z_ALL_RFC S_RFC ACTVT low=* high="
+      ],
+      "remediation": "Replace RFC_NAME=* / ACTVT=* with the specific function groups and activity 16 only, per SU24/role design.",
+      "fingerprint": "6a8190367f3f7f2d",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG004",
+      "severity": "high",
+      "title": "S_RFC grant held on a path toward PRD",
+      "subject": "DEV_USER:Z_PRD_RFC:D01",
+      "evidence": [
+        "agr1251 Z_PRD_RFC S_RFC RFC_NAME low=SYST high=",
+        "user DEV_USER holds Z_PRD_RFC and exists in D01 (DEV)"
+      ],
+      "evidenceChain": [
+        "user:DEV_USER",
+        "role:Z_PRD_RFC",
+        "system:D01 -> system:Q01 -> system:P01"
+      ],
+      "remediation": "Remove the S_RFC grant from users in systems that can reach PRD, or break the RFC/trust path into PRD.",
+      "fingerprint": "e093a78fdcf7b134",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG005",
+      "severity": "high",
+      "title": "Gateway reginfo allows any program (TP=*)",
+      "subject": "D01",
+      "evidence": [
+        "gateway D01 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway D01 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:D01"
+      ],
+      "remediation": "Restrict reginfo to named TP programs from named hosts: P TP=<program> HOST=<host> ACCESS=<host>; end with D TP=*.",
+      "fingerprint": "76f85c63f192efbe",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG006",
+      "severity": "high",
+      "title": "Gateway reginfo allows any host/access (HOST=* or ACCESS=*)",
+      "subject": "D01",
+      "evidence": [
+        "gateway D01 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway D01 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:D01"
+      ],
+      "remediation": "Pin HOST and ACCESS to the specific application/gateway hosts that may register programs.",
+      "fingerprint": "9cfa34ff3d3c361a",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG010",
+      "severity": "high",
+      "title": "Active ICF service without authentication",
+      "subject": "P01:/sap/bc/soap/rfc",
+      "evidence": [
+        "icf.csv P01 (PRD) /sap/bc/soap/rfc active=Y anonymous=Y auth_required=N"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "service:P01:/sap/bc/soap/rfc",
+        "system:P01"
+      ],
+      "remediation": "Set logon/authentication required in SICF, or deactivate the service if unused.",
+      "fingerprint": "17b0c0e9d673cab4",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG012",
+      "severity": "high",
+      "title": "Trusted RFC without logon security / SNC",
+      "subject": "D01_TO_Q01",
+      "evidence": [
+        "rfcdes D01_TO_Q01: D01 (DEV) -> Q01 (QAS) trusted=Y stored_user=DEV_RFC user_type=SYSTEM logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:D01",
+        "D01_TO_Q01",
+        "system:Q01"
+      ],
+      "remediation": "Enable SNC (or equivalent logon security) on the RFC destination and the trust relationship; do not rely on network position.",
+      "fingerprint": "7aa950a1436de2e0",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG014",
+      "severity": "high",
+      "title": "RFC/trust target is an external or unknown system",
+      "subject": "D01_TO_EXT:X99",
+      "evidence": [
+        "rfcdes D01_TO_EXT: D01 (DEV) -> X99 (UNKNOWN) trusted=N stored_user=EXT_USER user_type=COMMUNICATION logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:D01",
+        "D01_TO_EXT",
+        "external:X99"
+      ],
+      "remediation": "Identify the target, add it to the system inventory with its environment, or delete the destination/trust if obsolete.",
+      "fingerprint": "49caf8d4722502b6",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG015",
+      "severity": "high",
+      "title": "Trust valid for all clients (*)",
+      "subject": "Q01->P01",
+      "evidence": [
+        "trust.csv: P01 trusts Q01 client=* valid=Y"
+      ],
+      "evidenceChain": [
+        "system:Q01",
+        "trust client=*",
+        "system:P01"
+      ],
+      "remediation": "Restrict trust validity to the specific client(s) required in SMT1/SMT2.",
+      "fingerprint": "e0379a4874dc1fb3",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG016",
+      "severity": "high",
+      "title": "Wildcard S_ICF grant",
+      "subject": "Z_ICF_ALL",
+      "evidence": [
+        "agr1251 Z_ICF_ALL S_ICF ICF_VALUE low=* high="
+      ],
+      "evidenceChain": [
+        "role:Z_ICF_ALL",
+        "agr1251 Z_ICF_ALL S_ICF ICF_VALUE low=* high="
+      ],
+      "remediation": "Replace ICF_VALUE=* with the specific ICF services the role needs.",
+      "fingerprint": "344d2f90a074d4f4",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG010",
+      "severity": "medium",
+      "title": "Active ICF service without authentication",
+      "subject": "D01:/sap/bc/gui",
+      "evidence": [
+        "icf.csv D01 (DEV) /sap/bc/gui active=Y anonymous=N auth_required=N"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "service:D01:/sap/bc/gui",
+        "system:D01"
+      ],
+      "remediation": "Set logon/authentication required in SICF, or deactivate the service if unused.",
+      "fingerprint": "5388b6a91e4a7e26",
+      "status": "active"
+    }
+  ],
+  "removedFindings": [],
+  "newEdges": [
+    {
+      "id": "client:S01:100|system:S01|client-in-system|100",
+      "from": "client:S01:100",
+      "to": "system:S01",
+      "type": "client-in-system",
+      "label": "100",
+      "evidence": "systems.csv S01 client 100"
+    },
+    {
+      "id": "external:INTERNET|service:D01:/sap/bc/gui|icf-no-auth|/sap/bc/gui",
+      "from": "external:INTERNET",
+      "to": "service:D01:/sap/bc/gui",
+      "type": "icf-no-auth",
+      "label": "/sap/bc/gui",
+      "evidence": "icf.csv D01 /sap/bc/gui active=Y auth_required=N"
+    },
+    {
+      "id": "external:INTERNET|service:P01:/sap/bc/soap/rfc|icf-anonymous|/sap/bc/soap/rfc",
+      "from": "external:INTERNET",
+      "to": "service:P01:/sap/bc/soap/rfc",
+      "type": "icf-anonymous",
+      "label": "/sap/bc/soap/rfc",
+      "evidence": "icf.csv P01 /sap/bc/soap/rfc active=Y anonymous=Y"
+    },
+    {
+      "id": "external:INTERNET|system:D01|gateway-register|P TP=* HOST=* ACCESS=*",
+      "from": "external:INTERNET",
+      "to": "system:D01",
+      "type": "gateway-register",
+      "label": "P TP=* HOST=* ACCESS=*",
+      "evidence": "gateway D01 reginfo: P TP=* HOST=* ACCESS=*"
+    },
+    {
+      "id": "external:INTERNET|system:P01|gateway-register|P TP=* HOST=* ACCESS=*",
+      "from": "external:INTERNET",
+      "to": "system:P01",
+      "type": "gateway-register",
+      "label": "P TP=* HOST=* ACCESS=*",
+      "evidence": "gateway P01 reginfo: P TP=* HOST=* ACCESS=*"
+    },
+    {
+      "id": "external:INTERNET|system:P01|gateway-start|P USER=* HOST=*",
+      "from": "external:INTERNET",
+      "to": "system:P01",
+      "type": "gateway-start",
+      "label": "P USER=* HOST=*",
+      "evidence": "gateway P01 secinfo: P USER=* HOST=*"
+    },
+    {
+      "id": "role:Z_ALL_RFC|service:capability:S_RFC:ACTVT=*|role-grants|S_RFC ACTVT=*",
+      "from": "role:Z_ALL_RFC",
+      "to": "service:capability:S_RFC:ACTVT=*",
+      "type": "role-grants",
+      "label": "S_RFC ACTVT=*",
+      "evidence": "agr1251 Z_ALL_RFC S_RFC ACTVT low=* high="
+    },
+    {
+      "id": "role:Z_ALL_RFC|service:capability:S_RFC:RFC_NAME=*|role-grants|S_RFC RFC_NAME=*",
+      "from": "role:Z_ALL_RFC",
+      "to": "service:capability:S_RFC:RFC_NAME=*",
+      "type": "role-grants",
+      "label": "S_RFC RFC_NAME=*",
+      "evidence": "agr1251 Z_ALL_RFC S_RFC RFC_NAME low=* high="
+    },
+    {
+      "id": "role:Z_ICF_ALL|service:capability:S_ICF:ICF_VALUE=*|role-grants|S_ICF ICF_VALUE=*",
+      "from": "role:Z_ICF_ALL",
+      "to": "service:capability:S_ICF:ICF_VALUE=*",
+      "type": "role-grants",
+      "label": "S_ICF ICF_VALUE=*",
+      "evidence": "agr1251 Z_ICF_ALL S_ICF ICF_VALUE low=* high="
+    },
+    {
+      "id": "role:Z_PRD_RFC|service:capability:S_RFC:ACTVT=16|role-grants|S_RFC ACTVT=16",
+      "from": "role:Z_PRD_RFC",
+      "to": "service:capability:S_RFC:ACTVT=16",
+      "type": "role-grants",
+      "label": "S_RFC ACTVT=16",
+      "evidence": "agr1251 Z_PRD_RFC S_RFC ACTVT low=16 high="
+    },
+    {
+      "id": "role:Z_PRD_RFC|service:capability:S_RFC:RFC_NAME=SYST|role-grants|S_RFC RFC_NAME=SYST",
+      "from": "role:Z_PRD_RFC",
+      "to": "service:capability:S_RFC:RFC_NAME=SYST",
+      "type": "role-grants",
+      "label": "S_RFC RFC_NAME=SYST",
+      "evidence": "agr1251 Z_PRD_RFC S_RFC RFC_NAME low=SYST high="
+    },
+    {
+      "id": "service:D01:/sap/bc/gui|system:D01|service-in-system|/sap/bc/gui",
+      "from": "service:D01:/sap/bc/gui",
+      "to": "system:D01",
+      "type": "service-in-system",
+      "label": "/sap/bc/gui",
+      "evidence": "icf.csv D01 /sap/bc/gui"
+    },
+    {
+      "id": "system:D01|external:X99|stored-logon-rfc|D01_TO_EXT",
+      "from": "system:D01",
+      "to": "external:X99",
+      "type": "stored-logon-rfc",
+      "label": "D01_TO_EXT",
+      "evidence": "rfcdes D01_TO_EXT: D01 -> X99 stored_user=EXT_USER user_type=COMMUNICATION"
+    },
+    {
+      "id": "system:D01|system:Q01|stored-logon-rfc|D01_TO_Q01",
+      "from": "system:D01",
+      "to": "system:Q01",
+      "type": "stored-logon-rfc",
+      "label": "D01_TO_Q01",
+      "evidence": "rfcdes D01_TO_Q01: D01 -> Q01 stored_user=DEV_RFC user_type=SYSTEM"
+    },
+    {
+      "id": "system:D01|system:Q01|trusted-rfc|D01_TO_Q01",
+      "from": "system:D01",
+      "to": "system:Q01",
+      "type": "trusted-rfc",
+      "label": "D01_TO_Q01",
+      "evidence": "rfcdes D01_TO_Q01: D01 -> Q01/100 trusted=Y logon_security=NONE"
+    },
+    {
+      "id": "system:Q01|system:P01|stored-logon-rfc|Q01_TO_P01",
+      "from": "system:Q01",
+      "to": "system:P01",
+      "type": "stored-logon-rfc",
+      "label": "Q01_TO_P01",
+      "evidence": "rfcdes Q01_TO_P01: Q01 -> P01 stored_user=PRD_DIALOG user_type=DIALOG"
+    },
+    {
+      "id": "system:Q01|system:P01|trusted-rfc|Q01_TO_P01",
+      "from": "system:Q01",
+      "to": "system:P01",
+      "type": "trusted-rfc",
+      "label": "Q01_TO_P01",
+      "evidence": "rfcdes Q01_TO_P01: Q01 -> P01/100 trusted=Y logon_security=NONE"
+    },
+    {
+      "id": "system:Q01|system:P01|trusted-rfc|trust:Q01->P01",
+      "from": "system:Q01",
+      "to": "system:P01",
+      "type": "trusted-rfc",
+      "label": "trust:Q01->P01",
+      "evidence": "trust.csv: P01 trusts Q01 client=* valid=Y"
+    },
+    {
+      "id": "system:S01|client:S01:100|system-has-client|100",
+      "from": "system:S01",
+      "to": "client:S01:100",
+      "type": "system-has-client",
+      "label": "100",
+      "evidence": "systems.csv S01 client 100"
+    },
+    {
+      "id": "system:S01|system:P01|stored-logon-rfc|SBX_TO_P01",
+      "from": "system:S01",
+      "to": "system:P01",
+      "type": "stored-logon-rfc",
+      "label": "SBX_TO_P01",
+      "evidence": "rfcdes SBX_TO_P01: S01 -> P01 stored_user=SBX_USER user_type=DIALOG"
+    },
+    {
+      "id": "user:BASIS_USER|role:Z_ICF_ALL|user-has-role|Z_ICF_ALL",
+      "from": "user:BASIS_USER",
+      "to": "role:Z_ICF_ALL",
+      "type": "user-has-role",
+      "label": "Z_ICF_ALL",
+      "evidence": "agr_users BASIS_USER -> Z_ICF_ALL"
+    },
+    {
+      "id": "user:DEV_USER|role:Z_PRD_RFC|user-has-role|Z_PRD_RFC",
+      "from": "user:DEV_USER",
+      "to": "role:Z_PRD_RFC",
+      "type": "user-has-role",
+      "label": "Z_PRD_RFC",
+      "evidence": "agr_users DEV_USER -> Z_PRD_RFC"
+    },
+    {
+      "id": "user:DORMANT_USER|role:Z_ALL_RFC|user-has-role|Z_ALL_RFC",
+      "from": "user:DORMANT_USER",
+      "to": "role:Z_ALL_RFC",
+      "type": "user-has-role",
+      "label": "Z_ALL_RFC",
+      "evidence": "agr_users DORMANT_USER -> Z_ALL_RFC"
+    },
+    {
+      "id": "user:DORMANT_USER|system:D01|user-in-system|D01",
+      "from": "user:DORMANT_USER",
+      "to": "system:D01",
+      "type": "user-in-system",
+      "label": "D01",
+      "evidence": "usr02 D01/DORMANT_USER type=DIALOG locked=N last_logon=2023-01-15"
+    },
+    {
+      "id": "user:QAS_USER|system:Q01|user-in-system|Q01",
+      "from": "user:QAS_USER",
+      "to": "system:Q01",
+      "type": "user-in-system",
+      "label": "Q01",
+      "evidence": "usr02 Q01/QAS_USER type=DIALOG locked=N last_logon=2026-12-21"
+    }
+  ],
+  "removedEdges": [
+    {
+      "id": "role:Z_ICF_LIMITED|service:capability:S_ICF:ICF_VALUE=/sap/bc/gui|role-grants|S_ICF ICF_VALUE=/sap/bc/gui",
+      "from": "role:Z_ICF_LIMITED",
+      "to": "service:capability:S_ICF:ICF_VALUE=/sap/bc/gui",
+      "type": "role-grants",
+      "label": "S_ICF ICF_VALUE=/sap/bc/gui",
+      "evidence": "agr1251 Z_ICF_LIMITED S_ICF ICF_VALUE low=/sap/bc/gui high="
+    },
+    {
+      "id": "role:Z_RFC_LIMITED|service:capability:S_RFC:ACTVT=16|role-grants|S_RFC ACTVT=16",
+      "from": "role:Z_RFC_LIMITED",
+      "to": "service:capability:S_RFC:ACTVT=16",
+      "type": "role-grants",
+      "label": "S_RFC ACTVT=16",
+      "evidence": "agr1251 Z_RFC_LIMITED S_RFC ACTVT low=16 high="
+    },
+    {
+      "id": "role:Z_RFC_LIMITED|service:capability:S_RFC:RFC_NAME=SRFC|role-grants|S_RFC RFC_NAME=SRFC",
+      "from": "role:Z_RFC_LIMITED",
+      "to": "service:capability:S_RFC:RFC_NAME=SRFC",
+      "type": "role-grants",
+      "label": "S_RFC RFC_NAME=SRFC",
+      "evidence": "agr1251 Z_RFC_LIMITED S_RFC RFC_NAME low=SRFC high="
+    },
+    {
+      "id": "system:P01|system:Q01|stored-logon-rfc|P01_TO_Q01",
+      "from": "system:P01",
+      "to": "system:Q01",
+      "type": "stored-logon-rfc",
+      "label": "P01_TO_Q01",
+      "evidence": "rfcdes P01_TO_Q01: P01 -> Q01 stored_user=QAS_RFC user_type=SYSTEM"
+    },
+    {
+      "id": "user:DEV_USER|role:Z_ICF_LIMITED|user-has-role|Z_ICF_LIMITED",
+      "from": "user:DEV_USER",
+      "to": "role:Z_ICF_LIMITED",
+      "type": "user-has-role",
+      "label": "Z_ICF_LIMITED",
+      "evidence": "agr_users DEV_USER -> Z_ICF_LIMITED"
+    },
+    {
+      "id": "user:DEV_USER|role:Z_RFC_LIMITED|user-has-role|Z_RFC_LIMITED",
+      "from": "user:DEV_USER",
+      "to": "role:Z_RFC_LIMITED",
+      "type": "user-has-role",
+      "label": "Z_RFC_LIMITED",
+      "evidence": "agr_users DEV_USER -> Z_RFC_LIMITED"
+    }
+  ],
+  "newNodes": [
+    "client:S01:100",
+    "external:X99",
+    "role:Z_ALL_RFC",
+    "role:Z_ICF_ALL",
+    "role:Z_PRD_RFC",
+    "service:capability:S_ICF:ICF_VALUE=*",
+    "service:capability:S_RFC:ACTVT=*",
+    "service:capability:S_RFC:RFC_NAME=*",
+    "service:capability:S_RFC:RFC_NAME=SYST",
+    "service:D01:/sap/bc/gui",
+    "system:S01",
+    "user:DORMANT_USER",
+    "user:QAS_USER"
+  ],
+  "removedNodes": [
+    "role:Z_ICF_LIMITED",
+    "role:Z_RFC_LIMITED",
+    "service:capability:S_ICF:ICF_VALUE=/sap/bc/gui",
+    "service:capability:S_RFC:RFC_NAME=SRFC"
+  ]
+}

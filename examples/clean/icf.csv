@@ -1,0 +1,3 @@
+sid,service_path,active,anonymous,auth_required
+P01,/sap/bc/gui/sap/its/webgui,Y,N,Y
+P01,/sap/bc/soap/rfc,N,Y,N

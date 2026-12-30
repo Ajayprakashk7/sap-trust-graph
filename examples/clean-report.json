@@ -1,0 +1,339 @@
+{
+  "tool": "sap-trust-graph",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-30T05:34:38.763Z",
+  "referenceDate": "2026-12-30",
+  "verdict": "CONTAINED",
+  "incomplete": false,
+  "missingInputs": [],
+  "warnings": [],
+  "inputs": [
+    {
+      "name": "agr_users.csv",
+      "sha256": "fa6b14c21c789e8eeb9d67bf55f3f029808b7c7b67b36bbacbeec90cbad845ca",
+      "bytes": 56,
+      "rows": 2
+    },
+    {
+      "name": "agr1251.csv",
+      "sha256": "faf5b90095a117b30a83f433c079d4e961cbe8775d671518c946c4d53e966f2c",
+      "bytes": 135,
+      "rows": 3
+    },
+    {
+      "name": "gateway.csv",
+      "sha256": "0270d77e7b3efc5e623a5ffb53198c1607e1d28be889ca377f02585944d88c37",
+      "bytes": 184,
+      "rows": 2
+    },
+    {
+      "name": "icf.csv",
+      "sha256": "350ab9a7744d8a7ae41cf512b83c1a8c17e63ecb00f7a459323f40b06d2c5ae3",
+      "bytes": 112,
+      "rows": 2
+    },
+    {
+      "name": "rfcdes.csv",
+      "sha256": "31ee014b8a2efb3895b8e19c811b1e28faf3ec70141fdc0b1305318ab4c820f0",
+      "bytes": 197,
+      "rows": 3
+    },
+    {
+      "name": "systems.csv",
+      "sha256": "22df0129a0744007a21888df6724bfaf747d6c2d1ad6ff1ecf5f96c0a8a30f7f",
+      "bytes": 122,
+      "rows": 3
+    },
+    {
+      "name": "trust.csv",
+      "sha256": "7a2731f0d6b793c3c1cda0531cd913861d29cbde1b36aa5cca08ce36a75d80d0",
+      "bytes": 52,
+      "rows": 1
+    },
+    {
+      "name": "usr02.csv",
+      "sha256": "7118806d00128d09d94f36e73e03c40724e8b36dde344ac82bc43ea0029865a3",
+      "bytes": 100,
+      "rows": 2
+    }
+  ],
+  "summary": {
+    "systems": 3,
+    "nodes": 16,
+    "edges": 17,
+    "findings": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "unknown": 0,
+    "accepted": 0,
+    "dangerousPathsToPrd": 0
+  },
+  "systems": [
+    {
+      "sid": "D01",
+      "client": "100",
+      "env": "DEV",
+      "host": "dev01.example.invalid"
+    },
+    {
+      "sid": "Q01",
+      "client": "100",
+      "env": "QAS",
+      "host": "qas01.example.invalid"
+    },
+    {
+      "sid": "P01",
+      "client": "100",
+      "env": "PRD",
+      "host": "prd01.example.invalid"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "client:D01:100",
+        "type": "client",
+        "label": "D01/100",
+        "sid": "D01",
+        "env": "DEV"
+      },
+      {
+        "id": "client:P01:100",
+        "type": "client",
+        "label": "P01/100",
+        "sid": "P01",
+        "env": "PRD"
+      },
+      {
+        "id": "client:Q01:100",
+        "type": "client",
+        "label": "Q01/100",
+        "sid": "Q01",
+        "env": "QAS"
+      },
+      {
+        "id": "external:INTERNET",
+        "type": "external",
+        "label": "INTERNET",
+        "env": "UNKNOWN"
+      },
+      {
+        "id": "role:Z_ICF_LIMITED",
+        "type": "role",
+        "label": "Z_ICF_LIMITED"
+      },
+      {
+        "id": "role:Z_RFC_LIMITED",
+        "type": "role",
+        "label": "Z_RFC_LIMITED"
+      },
+      {
+        "id": "service:capability:S_ICF:ICF_VALUE=/sap/bc/gui",
+        "type": "service",
+        "label": "S_ICF ICF_VALUE=/sap/bc/gui"
+      },
+      {
+        "id": "service:capability:S_RFC:ACTVT=16",
+        "type": "service",
+        "label": "S_RFC ACTVT=16"
+      },
+      {
+        "id": "service:capability:S_RFC:RFC_NAME=SRFC",
+        "type": "service",
+        "label": "S_RFC RFC_NAME=SRFC"
+      },
+      {
+        "id": "service:P01:/sap/bc/gui/sap/its/webgui",
+        "type": "service",
+        "label": "/sap/bc/gui/sap/its/webgui",
+        "sid": "P01",
+        "env": "PRD"
+      },
+      {
+        "id": "service:P01:/sap/bc/soap/rfc",
+        "type": "service",
+        "label": "/sap/bc/soap/rfc",
+        "sid": "P01",
+        "env": "PRD"
+      },
+      {
+        "id": "system:D01",
+        "type": "system",
+        "label": "D01",
+        "sid": "D01",
+        "env": "DEV"
+      },
+      {
+        "id": "system:P01",
+        "type": "system",
+        "label": "P01",
+        "sid": "P01",
+        "env": "PRD"
+      },
+      {
+        "id": "system:Q01",
+        "type": "system",
+        "label": "Q01",
+        "sid": "Q01",
+        "env": "QAS"
+      },
+      {
+        "id": "user:BASIS_USER",
+        "type": "user",
+        "label": "BASIS_USER",
+        "sid": "P01"
+      },
+      {
+        "id": "user:DEV_USER",
+        "type": "user",
+        "label": "DEV_USER",
+        "sid": "D01"
+      }
+    ],
+    "edges": [
+      {
+        "id": "client:D01:100|system:D01|client-in-system|100",
+        "from": "client:D01:100",
+        "to": "system:D01",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv D01 client 100"
+      },
+      {
+        "id": "client:P01:100|system:P01|client-in-system|100",
+        "from": "client:P01:100",
+        "to": "system:P01",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv P01 client 100"
+      },
+      {
+        "id": "client:Q01:100|system:Q01|client-in-system|100",
+        "from": "client:Q01:100",
+        "to": "system:Q01",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv Q01 client 100"
+      },
+      {
+        "id": "role:Z_ICF_LIMITED|service:capability:S_ICF:ICF_VALUE=/sap/bc/gui|role-grants|S_ICF ICF_VALUE=/sap/bc/gui",
+        "from": "role:Z_ICF_LIMITED",
+        "to": "service:capability:S_ICF:ICF_VALUE=/sap/bc/gui",
+        "type": "role-grants",
+        "label": "S_ICF ICF_VALUE=/sap/bc/gui",
+        "evidence": "agr1251 Z_ICF_LIMITED S_ICF ICF_VALUE low=/sap/bc/gui high="
+      },
+      {
+        "id": "role:Z_RFC_LIMITED|service:capability:S_RFC:ACTVT=16|role-grants|S_RFC ACTVT=16",
+        "from": "role:Z_RFC_LIMITED",
+        "to": "service:capability:S_RFC:ACTVT=16",
+        "type": "role-grants",
+        "label": "S_RFC ACTVT=16",
+        "evidence": "agr1251 Z_RFC_LIMITED S_RFC ACTVT low=16 high="
+      },
+      {
+        "id": "role:Z_RFC_LIMITED|service:capability:S_RFC:RFC_NAME=SRFC|role-grants|S_RFC RFC_NAME=SRFC",
+        "from": "role:Z_RFC_LIMITED",
+        "to": "service:capability:S_RFC:RFC_NAME=SRFC",
+        "type": "role-grants",
+        "label": "S_RFC RFC_NAME=SRFC",
+        "evidence": "agr1251 Z_RFC_LIMITED S_RFC RFC_NAME low=SRFC high="
+      },
+      {
+        "id": "service:P01:/sap/bc/gui/sap/its/webgui|system:P01|service-in-system|/sap/bc/gui/sap/its/webgui",
+        "from": "service:P01:/sap/bc/gui/sap/its/webgui",
+        "to": "system:P01",
+        "type": "service-in-system",
+        "label": "/sap/bc/gui/sap/its/webgui",
+        "evidence": "icf.csv P01 /sap/bc/gui/sap/its/webgui"
+      },
+      {
+        "id": "service:P01:/sap/bc/soap/rfc|system:P01|service-in-system|/sap/bc/soap/rfc",
+        "from": "service:P01:/sap/bc/soap/rfc",
+        "to": "system:P01",
+        "type": "service-in-system",
+        "label": "/sap/bc/soap/rfc",
+        "evidence": "icf.csv P01 /sap/bc/soap/rfc"
+      },
+      {
+        "id": "system:D01|client:D01:100|system-has-client|100",
+        "from": "system:D01",
+        "to": "client:D01:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv D01 client 100"
+      },
+      {
+        "id": "system:D01|system:Q01|trusted-rfc|trust:D01->Q01",
+        "from": "system:D01",
+        "to": "system:Q01",
+        "type": "trusted-rfc",
+        "label": "trust:D01->Q01",
+        "evidence": "trust.csv: Q01 trusts D01 client=100 valid=Y"
+      },
+      {
+        "id": "system:P01|client:P01:100|system-has-client|100",
+        "from": "system:P01",
+        "to": "client:P01:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv P01 client 100"
+      },
+      {
+        "id": "system:P01|system:Q01|stored-logon-rfc|P01_TO_Q01",
+        "from": "system:P01",
+        "to": "system:Q01",
+        "type": "stored-logon-rfc",
+        "label": "P01_TO_Q01",
+        "evidence": "rfcdes P01_TO_Q01: P01 -> Q01 stored_user=QAS_RFC user_type=SYSTEM"
+      },
+      {
+        "id": "system:Q01|client:Q01:100|system-has-client|100",
+        "from": "system:Q01",
+        "to": "client:Q01:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv Q01 client 100"
+      },
+      {
+        "id": "user:BASIS_USER|system:P01|user-in-system|P01",
+        "from": "user:BASIS_USER",
+        "to": "system:P01",
+        "type": "user-in-system",
+        "label": "P01",
+        "evidence": "usr02 P01/BASIS_USER type=DIALOG locked=N last_logon=2026-12-28"
+      },
+      {
+        "id": "user:DEV_USER|role:Z_ICF_LIMITED|user-has-role|Z_ICF_LIMITED",
+        "from": "user:DEV_USER",
+        "to": "role:Z_ICF_LIMITED",
+        "type": "user-has-role",
+        "label": "Z_ICF_LIMITED",
+        "evidence": "agr_users DEV_USER -> Z_ICF_LIMITED"
+      },
+      {
+        "id": "user:DEV_USER|role:Z_RFC_LIMITED|user-has-role|Z_RFC_LIMITED",
+        "from": "user:DEV_USER",
+        "to": "role:Z_RFC_LIMITED",
+        "type": "user-has-role",
+        "label": "Z_RFC_LIMITED",
+        "evidence": "agr_users DEV_USER -> Z_RFC_LIMITED"
+      },
+      {
+        "id": "user:DEV_USER|system:D01|user-in-system|D01",
+        "from": "user:DEV_USER",
+        "to": "system:D01",
+        "type": "user-in-system",
+        "label": "D01",
+        "evidence": "usr02 D01/DEV_USER type=DIALOG locked=N last_logon=2026-12-20"
+      }
+    ]
+  },
+  "findings": [],
+  "acceptedFindings": [],
+  "dangerousPaths": [],
+  "blastRadius": null,
+  "anonymised": false
+}

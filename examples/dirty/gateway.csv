@@ -1,0 +1,3 @@
+sid,reginfo,secinfo
+P01,"P TP=* HOST=* ACCESS=*","P USER=* HOST=*"
+D01,"P TP=* HOST=* ACCESS=*","P USER=DEVOPS HOST=dev01.example.invalid"

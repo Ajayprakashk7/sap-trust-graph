@@ -1,0 +1,3 @@
+sid,reginfo,secinfo
+P01,"P TP=REGPROG HOST=qas01.example.invalid ACCESS=qas01.example.invalid","P USER=BASIS HOST=qas01.example.invalid"
+P01,"D TP=* HOST=* ACCESS=*","D USER=* HOST=*"

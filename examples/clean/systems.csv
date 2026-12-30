@@ -1,0 +1,4 @@
+SID,client,env,host
+D01,100,DEV,dev01.example.invalid
+Q01,100,QAS,qas01.example.invalid
+P01,100,PRD,prd01.example.invalid

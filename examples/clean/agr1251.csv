@@ -1,0 +1,4 @@
+role,object,field,low,high
+Z_RFC_LIMITED,S_RFC,RFC_NAME,SRFC,
+Z_RFC_LIMITED,S_RFC,ACTVT,16,
+Z_ICF_LIMITED,S_ICF,ICF_VALUE,/sap/bc/gui,

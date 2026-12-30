@@ -1,0 +1,4 @@
+source_sid,dest_name,target_sid,target_client,trusted,stored_user,user_type,logon_security
+D01,D01_TO_Q01,Q01,100,N,,,SNC
+Q01,Q01_TO_P01,P01,100,N,,,SNC
+P01,P01_TO_Q01,Q01,100,N,QAS_RFC,SYSTEM,SNC
