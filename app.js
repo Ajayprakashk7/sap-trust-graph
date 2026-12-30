@@ -39,3 +39,28 @@
     });
   }));
 })();
+(() => {
+  const buttons=[...document.querySelectorAll('[data-path]')];
+  const edges=[...document.querySelectorAll('[data-edge]')];
+  const nodes=[...document.querySelectorAll('[data-vertex]')];
+  const paths={
+    all:[[],[],'All four paths are modeled from the fictional report, not observed network connections.'],
+    external:[['ext-prd'],['EXTERNAL','PRD'],'The fictional report models a one-hop external relationship into PRD, classified as gateway-register.'],
+    qa:[['qa-prd'],['QAS','PRD'],'The fictional report models a one-hop QAS relationship into PRD, classified as stored-logon-rfc.'],
+    sandbox:[['sbx-prd'],['SBX','PRD'],'The fictional report models a one-hop sandbox relationship into PRD, classified as stored-logon-rfc.'],
+    dev:[['dev-qa','qa-prd'],['DEV','QAS','PRD'],'The fictional report models a two-hop DEV relationship via QAS into PRD, classified as stored-logon-rfc.']
+  };
+  function filter(id){
+    const [activeEdges,activeNodes,summary]=paths[id];
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===id)));
+    edges.forEach(e=>e.classList.toggle('dim',id!=='all'&&!activeEdges.includes(e.dataset.edge)));
+    nodes.forEach(n=>n.classList.toggle('dim',id!=='all'&&!activeNodes.includes(n.dataset.vertex)));
+    document.querySelector('#path-summary').textContent=summary;
+    if (window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const active=edges.filter(e=>!e.classList.contains('dim'));
+      window.gsap.killTweensOf(edges);
+      window.gsap.fromTo(active,{strokeDasharray:'6 12'},{strokeDasharray:'1000 0',duration:.32,ease:'power2.out',clearProps:'strokeDasharray'});
+    }
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.path)));
+})();

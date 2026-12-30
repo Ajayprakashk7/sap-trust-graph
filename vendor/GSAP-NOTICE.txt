@@ -1,0 +1,6 @@
+GSAP 3.15.1 © 2026 GreenSock. All rights reserved.
+Unmodified browser distribution from npm package gsap@3.15.1, dist/gsap.min.js.
+Governed by the GSAP Standard No Charge License:
+https://gsap.com/standard-license/
+This third-party file is not relicensed under the repository's MIT license.
+The original copyright, license and author notice remain in the file.
