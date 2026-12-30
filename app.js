@@ -28,3 +28,14 @@
   });
   refresh();
 })();
+(() => {
+  const buttons = [...document.querySelectorAll('[data-view]')];
+  const panels = [...document.querySelectorAll('[data-panel]')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    panels.forEach(p => {
+      p.hidden = p.dataset.panel !== button.dataset.view;
+      if (!p.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) p.animate([{opacity:.65,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'ease-out'});
+    });
+  }));
+})();
