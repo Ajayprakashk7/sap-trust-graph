@@ -1,0 +1,26 @@
+{
+  "name": "sap-trust-graph",
+  "version": "1.0.0",
+  "description": "Offline defensive SAP trust/RFC/gateway/ICF evidence graph from exports only. Never connects, probes or exploits.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ajay Prakash",
+  "homepage": "https://github.com/Ajayprakashk7/sap-trust-graph",
+  "repository": { "type": "git", "url": "git+https://github.com/Ajayprakashk7/sap-trust-graph.git" },
+  "bugs": { "url": "https://github.com/Ajayprakashk7/sap-trust-graph/issues" },
+  "keywords": ["sap", "basis", "security", "rfc", "trusted-system", "gateway", "icf", "s_rfc", "offline", "evidence"],
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" } },
+  "bin": { "sap-trust-graph": "./dist/cli.js" },
+  "files": ["dist", "skills", "examples", "docs", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "example": "npm run build && node dist/cli.js analyze examples/dirty --out examples --name sample-report --anonymise --fail-on never --reference-date 2026-12-30",
+    "example:clean": "npm run build && node dist/cli.js analyze examples/clean --out examples --name clean-report --fail-on never --reference-date 2026-12-30"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}

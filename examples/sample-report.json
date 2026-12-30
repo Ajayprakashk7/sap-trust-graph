@@ -1,0 +1,976 @@
+{
+  "tool": "sap-trust-graph",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-30T05:34:34.013Z",
+  "referenceDate": "2026-12-30",
+  "verdict": "EXPOSED",
+  "incomplete": false,
+  "missingInputs": [],
+  "warnings": [],
+  "inputs": [
+    {
+      "name": "agr_users.csv",
+      "sha256": "0ad518249228fcc6a7277a8382de7501c4ddda2917cf26cc6b604d00a240d72e",
+      "bytes": 73,
+      "rows": 3
+    },
+    {
+      "name": "agr1251.csv",
+      "sha256": "4519024dd711e4c9715e34126320396b28bf9d9fbb3055a64e6d5360fd0bd71a",
+      "bytes": 192,
+      "rows": 6
+    },
+    {
+      "name": "gateway.csv",
+      "sha256": "030386256a8737f3dd01ee40d132208bc61cf6ac8611b6664fbcc20ef4db0dd7",
+      "bytes": 139,
+      "rows": 2
+    },
+    {
+      "name": "icf.csv",
+      "sha256": "93a7e37edef919e3a2e84cb90dc8599331b921f23bfa7b2c9e2c6e86e6688082",
+      "bytes": 134,
+      "rows": 3
+    },
+    {
+      "name": "rfcdes.csv",
+      "sha256": "a8e4c3303ecd6e2504e57b29a974ce8f789a4775836bde1c31f43950afd005f3",
+      "bytes": 283,
+      "rows": 4
+    },
+    {
+      "name": "systems.csv",
+      "sha256": "16155394258661170560a18a5b2a8de68a58f2aee168ead827a94d2f7a418b2e",
+      "bytes": 156,
+      "rows": 4
+    },
+    {
+      "name": "trust.csv",
+      "sha256": "e76d94af69451f5ae495cb67824a2a9c1bbfa860b021e47fb5029020f9fd9d73",
+      "bytes": 64,
+      "rows": 2
+    },
+    {
+      "name": "usr02.csv",
+      "sha256": "e154bf009a7c7152eedd5591f3de8b593247961a4ad7fbb9aaa4f9aee79e6cc6",
+      "bytes": 170,
+      "rows": 4
+    }
+  ],
+  "summary": {
+    "systems": 4,
+    "nodes": 25,
+    "edges": 36,
+    "findings": 22,
+    "critical": 12,
+    "high": 9,
+    "medium": 1,
+    "low": 0,
+    "unknown": 0,
+    "accepted": 0,
+    "dangerousPathsToPrd": 4
+  },
+  "systems": [
+    {
+      "sid": "SYS-7d6c24a882",
+      "client": "100",
+      "env": "DEV",
+      "host": "HOST-897814fa95"
+    },
+    {
+      "sid": "SYS-5ac1eeea27",
+      "client": "100",
+      "env": "QAS",
+      "host": "HOST-d5bbc6f488"
+    },
+    {
+      "sid": "SYS-31e02fbdc6",
+      "client": "100",
+      "env": "PRD",
+      "host": "HOST-04387864e1"
+    },
+    {
+      "sid": "SYS-1126ec7965",
+      "client": "100",
+      "env": "SBX",
+      "host": "HOST-fd599ace85"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "client:SYS-7d6c24a882:100",
+        "type": "client",
+        "label": "SYS-7d6c24a882/100",
+        "sid": "SYS-7d6c24a882",
+        "env": "DEV"
+      },
+      {
+        "id": "client:SYS-31e02fbdc6:100",
+        "type": "client",
+        "label": "SYS-31e02fbdc6/100",
+        "sid": "SYS-31e02fbdc6",
+        "env": "PRD"
+      },
+      {
+        "id": "client:SYS-5ac1eeea27:100",
+        "type": "client",
+        "label": "SYS-5ac1eeea27/100",
+        "sid": "SYS-5ac1eeea27",
+        "env": "QAS"
+      },
+      {
+        "id": "client:SYS-1126ec7965:100",
+        "type": "client",
+        "label": "SYS-1126ec7965/100",
+        "sid": "SYS-1126ec7965",
+        "env": "SBX"
+      },
+      {
+        "id": "external:INTERNET",
+        "type": "external",
+        "label": "INTERNET",
+        "env": "UNKNOWN"
+      },
+      {
+        "id": "external:SYS-8b47dae1ec",
+        "type": "external",
+        "label": "SYS-8b47dae1ec",
+        "sid": "SYS-8b47dae1ec",
+        "env": "UNKNOWN"
+      },
+      {
+        "id": "role:ROLE-d7c3a26ef3",
+        "type": "role",
+        "label": "ROLE-d7c3a26ef3"
+      },
+      {
+        "id": "role:ROLE-b1c24d934d",
+        "type": "role",
+        "label": "ROLE-b1c24d934d"
+      },
+      {
+        "id": "role:ROLE-a5fe8fd1d9",
+        "type": "role",
+        "label": "ROLE-a5fe8fd1d9"
+      },
+      {
+        "id": "service:capability:S_ICF:ICF_VALUE=*",
+        "type": "service",
+        "label": "S_ICF ICF_VALUE=*"
+      },
+      {
+        "id": "service:capability:S_RFC:ACTVT=*",
+        "type": "service",
+        "label": "S_RFC ACTVT=*"
+      },
+      {
+        "id": "service:capability:S_RFC:ACTVT=16",
+        "type": "service",
+        "label": "S_RFC ACTVT=16"
+      },
+      {
+        "id": "service:capability:S_RFC:RFC_NAME=*",
+        "type": "service",
+        "label": "S_RFC RFC_NAME=*"
+      },
+      {
+        "id": "service:capability:S_RFC:RFC_NAME=SYST",
+        "type": "service",
+        "label": "S_RFC RFC_NAME=SYST"
+      },
+      {
+        "id": "service:SYS-7d6c24a882:SVC-456fe393dc",
+        "type": "service",
+        "label": "SVC-456fe393dc",
+        "sid": "SYS-7d6c24a882",
+        "env": "DEV"
+      },
+      {
+        "id": "service:SYS-31e02fbdc6:SVC-b31e05e9e7",
+        "type": "service",
+        "label": "SVC-b31e05e9e7",
+        "sid": "SYS-31e02fbdc6",
+        "env": "PRD"
+      },
+      {
+        "id": "service:SYS-31e02fbdc6:SVC-75a45dbf40",
+        "type": "service",
+        "label": "SVC-75a45dbf40",
+        "sid": "SYS-31e02fbdc6",
+        "env": "PRD"
+      },
+      {
+        "id": "system:SYS-7d6c24a882",
+        "type": "system",
+        "label": "SYS-7d6c24a882",
+        "sid": "SYS-7d6c24a882",
+        "env": "DEV"
+      },
+      {
+        "id": "system:SYS-31e02fbdc6",
+        "type": "system",
+        "label": "SYS-31e02fbdc6",
+        "sid": "SYS-31e02fbdc6",
+        "env": "PRD"
+      },
+      {
+        "id": "system:SYS-5ac1eeea27",
+        "type": "system",
+        "label": "SYS-5ac1eeea27",
+        "sid": "SYS-5ac1eeea27",
+        "env": "QAS"
+      },
+      {
+        "id": "system:SYS-1126ec7965",
+        "type": "system",
+        "label": "SYS-1126ec7965",
+        "sid": "SYS-1126ec7965",
+        "env": "SBX"
+      },
+      {
+        "id": "user:USER-6f2954be8b",
+        "type": "user",
+        "label": "USER-6f2954be8b",
+        "sid": "SYS-31e02fbdc6"
+      },
+      {
+        "id": "user:USER-ae053ef9a4",
+        "type": "user",
+        "label": "USER-ae053ef9a4",
+        "sid": "SYS-7d6c24a882"
+      },
+      {
+        "id": "user:USER-de692e4af1",
+        "type": "user",
+        "label": "USER-de692e4af1",
+        "sid": "SYS-7d6c24a882"
+      },
+      {
+        "id": "user:USER-20798bdabb",
+        "type": "user",
+        "label": "USER-20798bdabb",
+        "sid": "SYS-5ac1eeea27"
+      }
+    ],
+    "edges": [
+      {
+        "id": "client:SYS-7d6c24a882:100|system:SYS-7d6c24a882|client-in-system|100",
+        "from": "client:SYS-7d6c24a882:100",
+        "to": "system:SYS-7d6c24a882",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv SYS-7d6c24a882 client 100"
+      },
+      {
+        "id": "client:SYS-31e02fbdc6:100|system:SYS-31e02fbdc6|client-in-system|100",
+        "from": "client:SYS-31e02fbdc6:100",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv SYS-31e02fbdc6 client 100"
+      },
+      {
+        "id": "client:SYS-5ac1eeea27:100|system:SYS-5ac1eeea27|client-in-system|100",
+        "from": "client:SYS-5ac1eeea27:100",
+        "to": "system:SYS-5ac1eeea27",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv SYS-5ac1eeea27 client 100"
+      },
+      {
+        "id": "client:SYS-1126ec7965:100|system:SYS-1126ec7965|client-in-system|100",
+        "from": "client:SYS-1126ec7965:100",
+        "to": "system:SYS-1126ec7965",
+        "type": "client-in-system",
+        "label": "100",
+        "evidence": "systems.csv SYS-1126ec7965 client 100"
+      },
+      {
+        "id": "external:INTERNET|service:SYS-7d6c24a882:SVC-456fe393dc|icf-no-auth|SVC-456fe393dc",
+        "from": "external:INTERNET",
+        "to": "service:SYS-7d6c24a882:SVC-456fe393dc",
+        "type": "icf-no-auth",
+        "label": "SVC-456fe393dc",
+        "evidence": "icf.csv SYS-7d6c24a882 SVC-456fe393dc active=Y auth_required=N"
+      },
+      {
+        "id": "external:INTERNET|service:SYS-31e02fbdc6:SVC-75a45dbf40|icf-anonymous|SVC-75a45dbf40",
+        "from": "external:INTERNET",
+        "to": "service:SYS-31e02fbdc6:SVC-75a45dbf40",
+        "type": "icf-anonymous",
+        "label": "SVC-75a45dbf40",
+        "evidence": "icf.csv SYS-31e02fbdc6 SVC-75a45dbf40 active=Y anonymous=Y"
+      },
+      {
+        "id": "external:INTERNET|system:SYS-7d6c24a882|gateway-register|P TP=* HOST=* ACCESS=*",
+        "from": "external:INTERNET",
+        "to": "system:SYS-7d6c24a882",
+        "type": "gateway-register",
+        "label": "P TP=* HOST=* ACCESS=*",
+        "evidence": "gateway SYS-7d6c24a882 reginfo: P TP=* HOST=* ACCESS=*"
+      },
+      {
+        "id": "external:INTERNET|system:SYS-31e02fbdc6|gateway-register|P TP=* HOST=* ACCESS=*",
+        "from": "external:INTERNET",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "gateway-register",
+        "label": "P TP=* HOST=* ACCESS=*",
+        "evidence": "gateway SYS-31e02fbdc6 reginfo: P TP=* HOST=* ACCESS=*"
+      },
+      {
+        "id": "external:INTERNET|system:SYS-31e02fbdc6|gateway-start|P USER=* HOST=*",
+        "from": "external:INTERNET",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "gateway-start",
+        "label": "P USER=* HOST=*",
+        "evidence": "gateway SYS-31e02fbdc6 secinfo: P USER=* HOST=*"
+      },
+      {
+        "id": "role:ROLE-d7c3a26ef3|service:capability:S_RFC:ACTVT=*|role-grants|S_RFC ACTVT=*",
+        "from": "role:ROLE-d7c3a26ef3",
+        "to": "service:capability:S_RFC:ACTVT=*",
+        "type": "role-grants",
+        "label": "S_RFC ACTVT=*",
+        "evidence": "agr1251 ROLE-d7c3a26ef3 S_RFC ACTVT low=* high="
+      },
+      {
+        "id": "role:ROLE-d7c3a26ef3|service:capability:S_RFC:RFC_NAME=*|role-grants|S_RFC RFC_NAME=*",
+        "from": "role:ROLE-d7c3a26ef3",
+        "to": "service:capability:S_RFC:RFC_NAME=*",
+        "type": "role-grants",
+        "label": "S_RFC RFC_NAME=*",
+        "evidence": "agr1251 ROLE-d7c3a26ef3 S_RFC RFC_NAME low=* high="
+      },
+      {
+        "id": "role:ROLE-b1c24d934d|service:capability:S_ICF:ICF_VALUE=*|role-grants|S_ICF ICF_VALUE=*",
+        "from": "role:ROLE-b1c24d934d",
+        "to": "service:capability:S_ICF:ICF_VALUE=*",
+        "type": "role-grants",
+        "label": "S_ICF ICF_VALUE=*",
+        "evidence": "agr1251 ROLE-b1c24d934d S_ICF ICF_VALUE low=* high="
+      },
+      {
+        "id": "role:ROLE-a5fe8fd1d9|service:capability:S_RFC:ACTVT=16|role-grants|S_RFC ACTVT=16",
+        "from": "role:ROLE-a5fe8fd1d9",
+        "to": "service:capability:S_RFC:ACTVT=16",
+        "type": "role-grants",
+        "label": "S_RFC ACTVT=16",
+        "evidence": "agr1251 ROLE-a5fe8fd1d9 S_RFC ACTVT low=16 high="
+      },
+      {
+        "id": "role:ROLE-a5fe8fd1d9|service:capability:S_RFC:RFC_NAME=SYST|role-grants|S_RFC RFC_NAME=SYST",
+        "from": "role:ROLE-a5fe8fd1d9",
+        "to": "service:capability:S_RFC:RFC_NAME=SYST",
+        "type": "role-grants",
+        "label": "S_RFC RFC_NAME=SYST",
+        "evidence": "agr1251 ROLE-a5fe8fd1d9 S_RFC RFC_NAME low=SYST high="
+      },
+      {
+        "id": "service:SYS-7d6c24a882:SVC-456fe393dc|system:SYS-7d6c24a882|service-in-system|SVC-456fe393dc",
+        "from": "service:SYS-7d6c24a882:SVC-456fe393dc",
+        "to": "system:SYS-7d6c24a882",
+        "type": "service-in-system",
+        "label": "SVC-456fe393dc",
+        "evidence": "icf.csv SYS-7d6c24a882 SVC-456fe393dc"
+      },
+      {
+        "id": "service:SYS-31e02fbdc6:SVC-b31e05e9e7|system:SYS-31e02fbdc6|service-in-system|SVC-b31e05e9e7",
+        "from": "service:SYS-31e02fbdc6:SVC-b31e05e9e7",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "service-in-system",
+        "label": "SVC-b31e05e9e7",
+        "evidence": "icf.csv SYS-31e02fbdc6 SVC-b31e05e9e7"
+      },
+      {
+        "id": "service:SYS-31e02fbdc6:SVC-75a45dbf40|system:SYS-31e02fbdc6|service-in-system|SVC-75a45dbf40",
+        "from": "service:SYS-31e02fbdc6:SVC-75a45dbf40",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "service-in-system",
+        "label": "SVC-75a45dbf40",
+        "evidence": "icf.csv SYS-31e02fbdc6 SVC-75a45dbf40"
+      },
+      {
+        "id": "system:SYS-7d6c24a882|client:SYS-7d6c24a882:100|system-has-client|100",
+        "from": "system:SYS-7d6c24a882",
+        "to": "client:SYS-7d6c24a882:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv SYS-7d6c24a882 client 100"
+      },
+      {
+        "id": "system:SYS-7d6c24a882|external:SYS-8b47dae1ec|stored-logon-rfc|DEST-699a9cfb2e",
+        "from": "system:SYS-7d6c24a882",
+        "to": "external:SYS-8b47dae1ec",
+        "type": "stored-logon-rfc",
+        "label": "DEST-699a9cfb2e",
+        "evidence": "rfcdes DEST-699a9cfb2e: SYS-7d6c24a882 -> SYS-8b47dae1ec stored_user=USER-331ab4a9f1 user_type=COMMUNICATION"
+      },
+      {
+        "id": "system:SYS-7d6c24a882|system:SYS-5ac1eeea27|stored-logon-rfc|DEST-e26175b35f",
+        "from": "system:SYS-7d6c24a882",
+        "to": "system:SYS-5ac1eeea27",
+        "type": "stored-logon-rfc",
+        "label": "DEST-e26175b35f",
+        "evidence": "rfcdes DEST-e26175b35f: SYS-7d6c24a882 -> SYS-5ac1eeea27 stored_user=USER-537813bb24 user_type=SYSTEM"
+      },
+      {
+        "id": "system:SYS-7d6c24a882|system:SYS-5ac1eeea27|trusted-rfc|DEST-e26175b35f",
+        "from": "system:SYS-7d6c24a882",
+        "to": "system:SYS-5ac1eeea27",
+        "type": "trusted-rfc",
+        "label": "DEST-e26175b35f",
+        "evidence": "rfcdes DEST-e26175b35f: SYS-7d6c24a882 -> SYS-5ac1eeea27/100 trusted=Y logon_security=NONE"
+      },
+      {
+        "id": "system:SYS-7d6c24a882|system:SYS-5ac1eeea27|trusted-rfc|trust:SYS-7d6c24a882->SYS-5ac1eeea27",
+        "from": "system:SYS-7d6c24a882",
+        "to": "system:SYS-5ac1eeea27",
+        "type": "trusted-rfc",
+        "label": "trust:SYS-7d6c24a882->SYS-5ac1eeea27",
+        "evidence": "trust.csv: SYS-5ac1eeea27 trusts SYS-7d6c24a882 client=100 valid=Y"
+      },
+      {
+        "id": "system:SYS-31e02fbdc6|client:SYS-31e02fbdc6:100|system-has-client|100",
+        "from": "system:SYS-31e02fbdc6",
+        "to": "client:SYS-31e02fbdc6:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv SYS-31e02fbdc6 client 100"
+      },
+      {
+        "id": "system:SYS-5ac1eeea27|client:SYS-5ac1eeea27:100|system-has-client|100",
+        "from": "system:SYS-5ac1eeea27",
+        "to": "client:SYS-5ac1eeea27:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv SYS-5ac1eeea27 client 100"
+      },
+      {
+        "id": "system:SYS-5ac1eeea27|system:SYS-31e02fbdc6|stored-logon-rfc|DEST-e88b5eecad",
+        "from": "system:SYS-5ac1eeea27",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "stored-logon-rfc",
+        "label": "DEST-e88b5eecad",
+        "evidence": "rfcdes DEST-e88b5eecad: SYS-5ac1eeea27 -> SYS-31e02fbdc6 stored_user=USER-1dae5768a5 user_type=DIALOG"
+      },
+      {
+        "id": "system:SYS-5ac1eeea27|system:SYS-31e02fbdc6|trusted-rfc|DEST-e88b5eecad",
+        "from": "system:SYS-5ac1eeea27",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "trusted-rfc",
+        "label": "DEST-e88b5eecad",
+        "evidence": "rfcdes DEST-e88b5eecad: SYS-5ac1eeea27 -> SYS-31e02fbdc6/100 trusted=Y logon_security=NONE"
+      },
+      {
+        "id": "system:SYS-5ac1eeea27|system:SYS-31e02fbdc6|trusted-rfc|trust:SYS-5ac1eeea27->SYS-31e02fbdc6",
+        "from": "system:SYS-5ac1eeea27",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "trusted-rfc",
+        "label": "trust:SYS-5ac1eeea27->SYS-31e02fbdc6",
+        "evidence": "trust.csv: SYS-31e02fbdc6 trusts SYS-5ac1eeea27 client=* valid=Y"
+      },
+      {
+        "id": "system:SYS-1126ec7965|client:SYS-1126ec7965:100|system-has-client|100",
+        "from": "system:SYS-1126ec7965",
+        "to": "client:SYS-1126ec7965:100",
+        "type": "system-has-client",
+        "label": "100",
+        "evidence": "systems.csv SYS-1126ec7965 client 100"
+      },
+      {
+        "id": "system:SYS-1126ec7965|system:SYS-31e02fbdc6|stored-logon-rfc|DEST-d9288288f0",
+        "from": "system:SYS-1126ec7965",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "stored-logon-rfc",
+        "label": "DEST-d9288288f0",
+        "evidence": "rfcdes DEST-d9288288f0: SYS-1126ec7965 -> SYS-31e02fbdc6 stored_user=USER-2848b1bdc0 user_type=DIALOG"
+      },
+      {
+        "id": "user:USER-6f2954be8b|role:ROLE-b1c24d934d|user-has-role|ROLE-b1c24d934d",
+        "from": "user:USER-6f2954be8b",
+        "to": "role:ROLE-b1c24d934d",
+        "type": "user-has-role",
+        "label": "ROLE-b1c24d934d",
+        "evidence": "agr_users USER-6f2954be8b -> ROLE-b1c24d934d"
+      },
+      {
+        "id": "user:USER-6f2954be8b|system:SYS-31e02fbdc6|user-in-system|SYS-31e02fbdc6",
+        "from": "user:USER-6f2954be8b",
+        "to": "system:SYS-31e02fbdc6",
+        "type": "user-in-system",
+        "label": "SYS-31e02fbdc6",
+        "evidence": "usr02 SYS-31e02fbdc6/USER-6f2954be8b type=DIALOG locked=N last_logon=2026-12-28"
+      },
+      {
+        "id": "user:USER-ae053ef9a4|role:ROLE-a5fe8fd1d9|user-has-role|ROLE-a5fe8fd1d9",
+        "from": "user:USER-ae053ef9a4",
+        "to": "role:ROLE-a5fe8fd1d9",
+        "type": "user-has-role",
+        "label": "ROLE-a5fe8fd1d9",
+        "evidence": "agr_users USER-ae053ef9a4 -> ROLE-a5fe8fd1d9"
+      },
+      {
+        "id": "user:USER-ae053ef9a4|system:SYS-7d6c24a882|user-in-system|SYS-7d6c24a882",
+        "from": "user:USER-ae053ef9a4",
+        "to": "system:SYS-7d6c24a882",
+        "type": "user-in-system",
+        "label": "SYS-7d6c24a882",
+        "evidence": "usr02 SYS-7d6c24a882/USER-ae053ef9a4 type=DIALOG locked=N last_logon=2026-12-20"
+      },
+      {
+        "id": "user:USER-de692e4af1|role:ROLE-d7c3a26ef3|user-has-role|ROLE-d7c3a26ef3",
+        "from": "user:USER-de692e4af1",
+        "to": "role:ROLE-d7c3a26ef3",
+        "type": "user-has-role",
+        "label": "ROLE-d7c3a26ef3",
+        "evidence": "agr_users USER-de692e4af1 -> ROLE-d7c3a26ef3"
+      },
+      {
+        "id": "user:USER-de692e4af1|system:SYS-7d6c24a882|user-in-system|SYS-7d6c24a882",
+        "from": "user:USER-de692e4af1",
+        "to": "system:SYS-7d6c24a882",
+        "type": "user-in-system",
+        "label": "SYS-7d6c24a882",
+        "evidence": "usr02 SYS-7d6c24a882/USER-de692e4af1 type=DIALOG locked=N last_logon=2023-01-15"
+      },
+      {
+        "id": "user:USER-20798bdabb|system:SYS-5ac1eeea27|user-in-system|SYS-5ac1eeea27",
+        "from": "user:USER-20798bdabb",
+        "to": "system:SYS-5ac1eeea27",
+        "type": "user-in-system",
+        "label": "SYS-5ac1eeea27",
+        "evidence": "usr02 SYS-5ac1eeea27/USER-20798bdabb type=DIALOG locked=N last_logon=2026-12-21"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "ruleId": "TG001",
+      "severity": "critical",
+      "title": "PRD reachable from DEV/SBX via trust or stored logon",
+      "subject": "SYS-7d6c24a882->SYS-31e02fbdc6",
+      "evidence": [
+        "SYS-7d6c24a882 (DEV) reaches SYS-31e02fbdc6 (PRD) via trusted/stored-logon RFC"
+      ],
+      "evidenceChain": [
+        "system:SYS-7d6c24a882 -> system:SYS-5ac1eeea27 -> system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Remove trusted/stored-logon RFC from DEV/SBX toward PRD. Use a dedicated communication user with SNC, or route via QAS with change control.",
+      "fingerprint": "8f68db5746ec12eb",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG001",
+      "severity": "critical",
+      "title": "PRD reachable from DEV/SBX via trust or stored logon",
+      "subject": "SYS-1126ec7965->SYS-31e02fbdc6",
+      "evidence": [
+        "SYS-1126ec7965 (SBX) reaches SYS-31e02fbdc6 (PRD) via trusted/stored-logon RFC"
+      ],
+      "evidenceChain": [
+        "system:SYS-1126ec7965 -> system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Remove trusted/stored-logon RFC from DEV/SBX toward PRD. Use a dedicated communication user with SNC, or route via QAS with change control.",
+      "fingerprint": "3886b86dac1062db",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG002",
+      "severity": "critical",
+      "title": "Transitive trust chain into PRD",
+      "subject": "SYS-7d6c24a882->SYS-31e02fbdc6",
+      "evidence": [
+        "transitive chain system:SYS-7d6c24a882 -> system:SYS-5ac1eeea27 -> system:SYS-31e02fbdc6 (1 intermediate hop(s))"
+      ],
+      "evidenceChain": [
+        "system:SYS-7d6c24a882 -> system:SYS-5ac1eeea27 -> system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Break the chain: trust is transitive in effect. Remove at least one trusted/stored-logon hop so no non-PRD system reaches PRD.",
+      "fingerprint": "e13348edbac80ae4",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG005",
+      "severity": "critical",
+      "title": "Gateway reginfo allows any program (TP=*)",
+      "subject": "SYS-31e02fbdc6",
+      "evidence": [
+        "gateway SYS-31e02fbdc6 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway SYS-31e02fbdc6 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Restrict reginfo to named TP programs from named hosts: P TP=<program> HOST=<host> ACCESS=<host>; end with D TP=*.",
+      "fingerprint": "e00f0001fb621f13",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG006",
+      "severity": "critical",
+      "title": "Gateway reginfo allows any host/access (HOST=* or ACCESS=*)",
+      "subject": "SYS-31e02fbdc6",
+      "evidence": [
+        "gateway SYS-31e02fbdc6 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway SYS-31e02fbdc6 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Pin HOST and ACCESS to the specific application/gateway hosts that may register programs.",
+      "fingerprint": "b72edc33289cbfd9",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG007",
+      "severity": "critical",
+      "title": "Gateway secinfo allows any user (USER=*)",
+      "subject": "SYS-31e02fbdc6",
+      "evidence": [
+        "gateway SYS-31e02fbdc6 secinfo: P USER=* HOST=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway SYS-31e02fbdc6 secinfo: P USER=* HOST=*",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Restrict secinfo to named users: P USER=<user> HOST=<host>; end with D USER=*.",
+      "fingerprint": "9e1689d8081612c9",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG008",
+      "severity": "critical",
+      "title": "Gateway secinfo allows any host (HOST=*)",
+      "subject": "SYS-31e02fbdc6",
+      "evidence": [
+        "gateway SYS-31e02fbdc6 secinfo: P USER=* HOST=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway SYS-31e02fbdc6 secinfo: P USER=* HOST=*",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Pin secinfo HOST to the specific hosts allowed to start programs via the gateway.",
+      "fingerprint": "3bdc3e21abc80e77",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG009",
+      "severity": "critical",
+      "title": "Anonymous active ICF service on PRD",
+      "subject": "SYS-31e02fbdc6:SVC-75a45dbf40",
+      "evidence": [
+        "icf.csv SYS-31e02fbdc6 (PRD) SVC-75a45dbf40 active=Y anonymous=Y auth_required=N"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "service:SYS-31e02fbdc6:SVC-75a45dbf40",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Deactivate the service or require authentication in SICF; anonymous PRD services must be explicitly justified and WAF-protected.",
+      "fingerprint": "9de13cbe6e41ee50",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG011",
+      "severity": "critical",
+      "title": "Stored dialog user in RFC destination to PRD",
+      "subject": "DEST-e88b5eecad",
+      "evidence": [
+        "rfcdes DEST-e88b5eecad: SYS-5ac1eeea27 (QAS) -> SYS-31e02fbdc6 (PRD) trusted=Y stored_user=USER-1dae5768a5 user_type=DIALOG logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:SYS-5ac1eeea27",
+        "DEST-e88b5eecad",
+        "user:USER-1dae5768a5",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Replace the stored dialog user with a restricted communication/system user, or remove stored logon and use trusted/SNC logon.",
+      "fingerprint": "f43f799cad9d159c",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG011",
+      "severity": "critical",
+      "title": "Stored dialog user in RFC destination to PRD",
+      "subject": "DEST-d9288288f0",
+      "evidence": [
+        "rfcdes DEST-d9288288f0: SYS-1126ec7965 (SBX) -> SYS-31e02fbdc6 (PRD) trusted=N stored_user=USER-2848b1bdc0 user_type=DIALOG logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:SYS-1126ec7965",
+        "DEST-d9288288f0",
+        "user:USER-2848b1bdc0",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Replace the stored dialog user with a restricted communication/system user, or remove stored logon and use trusted/SNC logon.",
+      "fingerprint": "fd27b9146b4c94bd",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG012",
+      "severity": "critical",
+      "title": "Trusted RFC without logon security / SNC",
+      "subject": "DEST-e88b5eecad",
+      "evidence": [
+        "rfcdes DEST-e88b5eecad: SYS-5ac1eeea27 (QAS) -> SYS-31e02fbdc6 (PRD) trusted=Y stored_user=USER-1dae5768a5 user_type=DIALOG logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:SYS-5ac1eeea27",
+        "DEST-e88b5eecad",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Enable SNC (or equivalent logon security) on the RFC destination and the trust relationship; do not rely on network position.",
+      "fingerprint": "7f435e6eee80e320",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG013",
+      "severity": "critical",
+      "title": "Dormant user holds wildcard S_RFC",
+      "subject": "SYS-7d6c24a882:USER-de692e4af1",
+      "evidence": [
+        "usr02 SYS-7d6c24a882/USER-de692e4af1 last_logon=2023-01-15 (>180d before 2026-12-30 or never)",
+        "holds wildcard S_RFC role(s): ROLE-d7c3a26ef3"
+      ],
+      "evidenceChain": [
+        "user:USER-de692e4af1",
+        "role:ROLE-d7c3a26ef3",
+        "S_RFC wildcard"
+      ],
+      "remediation": "Lock/remove the dormant user or remove the wildcard role; review last-logon and validity for all privileged users.",
+      "fingerprint": "1e71f2cb40a5389e",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG003",
+      "severity": "high",
+      "title": "Wildcard S_RFC grant",
+      "subject": "ROLE-d7c3a26ef3",
+      "evidence": [
+        "agr1251 ROLE-d7c3a26ef3 S_RFC RFC_NAME low=* high=",
+        "agr1251 ROLE-d7c3a26ef3 S_RFC ACTVT low=* high="
+      ],
+      "evidenceChain": [
+        "role:ROLE-d7c3a26ef3",
+        "agr1251 ROLE-d7c3a26ef3 S_RFC RFC_NAME low=* high=",
+        "agr1251 ROLE-d7c3a26ef3 S_RFC ACTVT low=* high="
+      ],
+      "remediation": "Replace RFC_NAME=* / ACTVT=* with the specific function groups and activity 16 only, per SU24/role design.",
+      "fingerprint": "6a8190367f3f7f2d",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG004",
+      "severity": "high",
+      "title": "S_RFC grant held on a path toward PRD",
+      "subject": "USER-ae053ef9a4:ROLE-a5fe8fd1d9:SYS-7d6c24a882",
+      "evidence": [
+        "agr1251 ROLE-a5fe8fd1d9 S_RFC RFC_NAME low=SYST high=",
+        "user USER-ae053ef9a4 holds ROLE-a5fe8fd1d9 and exists in SYS-7d6c24a882 (DEV)"
+      ],
+      "evidenceChain": [
+        "user:USER-ae053ef9a4",
+        "role:ROLE-a5fe8fd1d9",
+        "system:SYS-7d6c24a882 -> system:SYS-5ac1eeea27 -> system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Remove the S_RFC grant from users in systems that can reach PRD, or break the RFC/trust path into PRD.",
+      "fingerprint": "e093a78fdcf7b134",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG005",
+      "severity": "high",
+      "title": "Gateway reginfo allows any program (TP=*)",
+      "subject": "SYS-7d6c24a882",
+      "evidence": [
+        "gateway SYS-7d6c24a882 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway SYS-7d6c24a882 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:SYS-7d6c24a882"
+      ],
+      "remediation": "Restrict reginfo to named TP programs from named hosts: P TP=<program> HOST=<host> ACCESS=<host>; end with D TP=*.",
+      "fingerprint": "76f85c63f192efbe",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG006",
+      "severity": "high",
+      "title": "Gateway reginfo allows any host/access (HOST=* or ACCESS=*)",
+      "subject": "SYS-7d6c24a882",
+      "evidence": [
+        "gateway SYS-7d6c24a882 reginfo: P TP=* HOST=* ACCESS=*"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "gateway SYS-7d6c24a882 reginfo: P TP=* HOST=* ACCESS=*",
+        "system:SYS-7d6c24a882"
+      ],
+      "remediation": "Pin HOST and ACCESS to the specific application/gateway hosts that may register programs.",
+      "fingerprint": "9cfa34ff3d3c361a",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG010",
+      "severity": "high",
+      "title": "Active ICF service without authentication",
+      "subject": "SYS-31e02fbdc6:SVC-75a45dbf40",
+      "evidence": [
+        "icf.csv SYS-31e02fbdc6 (PRD) SVC-75a45dbf40 active=Y anonymous=Y auth_required=N"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "service:SYS-31e02fbdc6:SVC-75a45dbf40",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Set logon/authentication required in SICF, or deactivate the service if unused.",
+      "fingerprint": "17b0c0e9d673cab4",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG012",
+      "severity": "high",
+      "title": "Trusted RFC without logon security / SNC",
+      "subject": "DEST-e26175b35f",
+      "evidence": [
+        "rfcdes DEST-e26175b35f: SYS-7d6c24a882 (DEV) -> SYS-5ac1eeea27 (QAS) trusted=Y stored_user=USER-537813bb24 user_type=SYSTEM logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:SYS-7d6c24a882",
+        "DEST-e26175b35f",
+        "system:SYS-5ac1eeea27"
+      ],
+      "remediation": "Enable SNC (or equivalent logon security) on the RFC destination and the trust relationship; do not rely on network position.",
+      "fingerprint": "7aa950a1436de2e0",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG014",
+      "severity": "high",
+      "title": "RFC/trust target is an external or unknown system",
+      "subject": "DEST-699a9cfb2e:SYS-8b47dae1ec",
+      "evidence": [
+        "rfcdes DEST-699a9cfb2e: SYS-7d6c24a882 (DEV) -> SYS-8b47dae1ec (UNKNOWN) trusted=N stored_user=USER-331ab4a9f1 user_type=COMMUNICATION logon_security=NONE"
+      ],
+      "evidenceChain": [
+        "system:SYS-7d6c24a882",
+        "DEST-699a9cfb2e",
+        "external:SYS-8b47dae1ec"
+      ],
+      "remediation": "Identify the target, add it to the system inventory with its environment, or delete the destination/trust if obsolete.",
+      "fingerprint": "49caf8d4722502b6",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG015",
+      "severity": "high",
+      "title": "Trust valid for all clients (*)",
+      "subject": "SYS-5ac1eeea27->SYS-31e02fbdc6",
+      "evidence": [
+        "trust.csv: SYS-31e02fbdc6 trusts SYS-5ac1eeea27 client=* valid=Y"
+      ],
+      "evidenceChain": [
+        "system:SYS-5ac1eeea27",
+        "trust client=*",
+        "system:SYS-31e02fbdc6"
+      ],
+      "remediation": "Restrict trust validity to the specific client(s) required in SMT1/SMT2.",
+      "fingerprint": "e0379a4874dc1fb3",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG016",
+      "severity": "high",
+      "title": "Wildcard S_ICF grant",
+      "subject": "ROLE-b1c24d934d",
+      "evidence": [
+        "agr1251 ROLE-b1c24d934d S_ICF ICF_VALUE low=* high="
+      ],
+      "evidenceChain": [
+        "role:ROLE-b1c24d934d",
+        "agr1251 ROLE-b1c24d934d S_ICF ICF_VALUE low=* high="
+      ],
+      "remediation": "Replace ICF_VALUE=* with the specific ICF services the role needs.",
+      "fingerprint": "344d2f90a074d4f4",
+      "status": "active"
+    },
+    {
+      "ruleId": "TG010",
+      "severity": "medium",
+      "title": "Active ICF service without authentication",
+      "subject": "SYS-7d6c24a882:SVC-456fe393dc",
+      "evidence": [
+        "icf.csv SYS-7d6c24a882 (DEV) SVC-456fe393dc active=Y anonymous=N auth_required=N"
+      ],
+      "evidenceChain": [
+        "external:INTERNET",
+        "service:SYS-7d6c24a882:SVC-456fe393dc",
+        "system:SYS-7d6c24a882"
+      ],
+      "remediation": "Set logon/authentication required in SICF, or deactivate the service if unused.",
+      "fingerprint": "5388b6a91e4a7e26",
+      "status": "active"
+    }
+  ],
+  "acceptedFindings": [],
+  "dangerousPaths": [
+    {
+      "from": "external:INTERNET",
+      "to": "system:SYS-31e02fbdc6",
+      "hops": 1,
+      "path": [
+        "external:INTERNET",
+        "system:SYS-31e02fbdc6"
+      ],
+      "edgeTypes": [
+        "gateway-register"
+      ]
+    },
+    {
+      "from": "system:SYS-5ac1eeea27",
+      "to": "system:SYS-31e02fbdc6",
+      "hops": 1,
+      "path": [
+        "system:SYS-5ac1eeea27",
+        "system:SYS-31e02fbdc6"
+      ],
+      "edgeTypes": [
+        "stored-logon-rfc"
+      ]
+    },
+    {
+      "from": "system:SYS-1126ec7965",
+      "to": "system:SYS-31e02fbdc6",
+      "hops": 1,
+      "path": [
+        "system:SYS-1126ec7965",
+        "system:SYS-31e02fbdc6"
+      ],
+      "edgeTypes": [
+        "stored-logon-rfc"
+      ]
+    },
+    {
+      "from": "system:SYS-7d6c24a882",
+      "to": "system:SYS-31e02fbdc6",
+      "hops": 2,
+      "path": [
+        "system:SYS-7d6c24a882",
+        "system:SYS-5ac1eeea27",
+        "system:SYS-31e02fbdc6"
+      ],
+      "edgeTypes": [
+        "stored-logon-rfc",
+        "stored-logon-rfc"
+      ]
+    }
+  ],
+  "blastRadius": null,
+  "anonymised": true
+}
